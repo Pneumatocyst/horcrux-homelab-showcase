@@ -39,8 +39,10 @@ Verified November 12, 2026:
 | Guest archives | Nightly backup of guests 100, 101, 200, 300, 400; keep last five per guest | Latest job completed for all five; 25 retained archives total about 225 GiB. The stopped experimental guest is excluded. |
 | Selected external data | Daily hardlink snapshots; retain 14 dated snapshots | Nextcloud data, music, Windows backup folder, and application/database exports; latest run succeeded. Movies, TV, and downloads are excluded. |
 | Storage guard | Dedicated backup drive with mount-point guard | Active and roughly 73% used, about 102 GiB available at audit time. Both backup tiers share this drive. |
-| Independent on-site destination | Separate physical PBS host; planned 23:00 guests plus selected data, retain three | Initial transfers completed; disk failed verification. Read-only, jobs paused, copies untrusted. |
-| Offsite/disconnected copy | Separate site or disconnected media | Not verified; remains open. |
+| Independent on-site destination | Separate physical PBS host; 23:00 guests plus selected data, retain three | November disk failed verification; copies on it were lost. Rebuilt on a replacement disk December 1, nightly since December 2, SMART baseline watch. |
+| Offsite/disconnected copy | Cloud object storage, synced from the backup server | Planned December 9; remains open. |
+
+December 6 changes: the on-demand printer guest left the USB job to save space and is covered by the backup server only. Failures now reach a phone through Discord, and a hypervisor watchdog alerts if the services VM or dashboard is down.
 
 A successful archive or export does not establish restore consistency. A Windows backup folder does not prove a usable image chain. The hardlink snapshot sizes must not be summed as independent full copies. Imagined now reads a root-published retained-archive inventory, reports all USB generations, and distinguishes PBS jobs so they cannot replace the USB result. The earlier roughly 44 GiB latest-generation estimate is superseded.
 
@@ -56,11 +58,15 @@ Historical records describe guest restores in September 2026 and a services-VM r
 - [ ] Diagnose the host SMART daemon startup timeout; extend disk-health coverage beyond the system NVMe.
 - [ ] Restore a guest and an application dataset from the current backup drive into isolation.
 - [x] Provision an independent physical on-site PBS destination.
-- [ ] Replace faulty PBS storage, reseed all groups and pass full integrity verification before resuming schedules.
+- [x] Replace faulty PBS storage, verify a test backup and resume schedules (December 1–2).
+- [x] Phone alerts and a hypervisor watchdog (December 6).
+- [x] Container update center with automatic rollback (December 6).
+- [x] Host memory upgrade to 32 GB (November).
+- [ ] Outside check for a fully down hypervisor.
 - [ ] Add offsite/disconnected protection and decide whether full media needs protection.
 - [ ] Reconcile live deployment files and Compose projects with the infrastructure repository.
 - [ ] Correct Imagined's retained-archive storage estimate and remove its retired Portainer launcher.
 - [ ] Review 12 containers without healthchecks, 10 without memory limits, and 14 without NanoCPU limits. Other CPU quota mechanisms were not audited.
 - [ ] Review older wildcard listeners, probe coverage for newer services, and floating image tags.
 - [ ] Revalidate historical alert-rule cleanup and update status before making maintenance changes.
-- [ ] Consider a UPS and memory upgrade after measuring workload pressure.
+- [ ] Consider a UPS.

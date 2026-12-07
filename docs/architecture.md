@@ -16,7 +16,7 @@ Live audit: November 12, 2026. Addresses and identifying details are intentional
 
 ## Independent backup host
 
-A separate physical PBS 4.2 host has 16 GiB RAM and a 320 GB HDD. Its datastore shares the OS filesystem. Its intended policy is five guest copies at 23:00 Central followed by selected data, retaining three; these jobs are currently paused after a disk fault. Existing 21:00 USB guest backups remain in place. Private remote management currently uses the services VM gateway, so local LAN administration is the fallback when that VM is down. Integrity verification and full restore rehearsal are tracked separately.
+A separate physical PBS 4.2 host has 16 GiB RAM and a 320 GB HDD. Its datastore shares the OS filesystem. After the first disk failed verification in November, it was reinstalled on a replacement used disk (December 1). Since December 2 it takes five guest copies at 23:00 Central followed by selected data, retaining three, and a SMART baseline watch flags any new disk error. Existing 21:00 USB guest backups remain in place. Private remote management currently uses the services VM gateway, so local LAN administration is the fallback when that VM is down. Integrity verification and full restore rehearsal are tracked separately.
 
 ## Guests
 
