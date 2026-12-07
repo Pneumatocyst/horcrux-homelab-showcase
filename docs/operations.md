@@ -61,6 +61,8 @@ Historical records describe guest restores in September 2026 and a services-VM r
 - [x] Replace faulty PBS storage, verify a test backup and resume schedules (December 1–2).
 - [x] Phone alerts and a hypervisor watchdog (December 6).
 - [x] Container update center with automatic rollback (December 6).
+- [x] First full container update pass, all 13 healthy with no rollbacks (December 6); backup server's tailnet page repaired after its reinstall (December 7).
+- [ ] Prune container rollback images and pre-update database dumps after a quiet week.
 - [x] Host memory upgrade to 32 GB (November).
 - [ ] Outside check for a fully down hypervisor.
 - [ ] Add offsite/disconnected protection and decide whether full media needs protection.

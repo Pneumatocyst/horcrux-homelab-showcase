@@ -1,5 +1,7 @@
 # HORCRUX Homelab
 
+**December 7 follow-up:** All 13 waiting container updates are applied, with no rollbacks. The backup server's tailnet page, broken since the reinstall, works again. See the [follow-up record](docs/audits/2026-12-07.md).
+
 **December 6 update:** The backup server is back in service on a replacement disk, with nightly copies and a SMART baseline watch. New this month: phone alerts with a hypervisor watchdog, a media request panel, a container update center with automatic rollback, and assistant actions that require explicit confirmation. See the [December record](docs/audits/2026-12-06.md).
 
 **November 13 hardware hold (resolved December 2):** A separate physical PBS server is integrated with Imagined, Harry, Prometheus and Grafana, but its first verification exposed uncorrectable disk reads and eight pending sectors. New PBS writes and schedules are paused; existing USB backups remain enabled. The host now reports 31.2 GiB usable RAM. See the [backup-server record](docs/audits/2026-11-13-backup-server.md).
